@@ -10,7 +10,7 @@ The first step, after installing the openvino (based on the instruction that are
 ```omz_downloader --name road-segmentation-adas-0001 ```  
 which will download the model, in the OpenVino Intermediate Representation format.  
 
-The code for performing the segmentation lies in the [main.py](./main.py) file, which is kinda self explanatory. It reads the file (should be named as ```input.mp4```) and outputs the result in a CV2 window, as well as in the ```output_video.mp4``` file.
+The code for performing the segmentation lies in the [main.py](./main.py) file, which is kinda self explanatory. It reads the file (check [usage](#usage)) and outputs the result in a CV2 window, as well as in the ```output_video.mp4``` file.
 
 ### Usage
 Install requirements using 
