@@ -9,7 +9,7 @@ from pathlib import Path
 import argparse
 
 parser = argparse.ArgumentParser()
-parser.add_argument("-f", default='./input_data/img4.jpg', help="specify file -image or video in .mp4 format -to be processed; default is ./input_data/img4.jpg")
+parser.add_argument("-f", default='input_data/img4.jpg', help="specify file -image or video in .mp4 format -to be processed; default is input_data/img4.jpg")
 args = parser.parse_args()
 
 BASE_DIR = Path(__file__).resolve().parent
@@ -22,20 +22,35 @@ else:
     print(f"File {args.f} does not exist.")
     exit(1)
 
-isValidVideo = True    
+def is_valid_image(file_name):
+    try:
+        with Image.open(file_name) as img:
+            img.verify()
+            return True
+    except (IOError, SyntaxError):
+        return False
+
+isValidVideo = True   
 if not data_source.lower().endswith('.mp4'):
     isValidVideo = False
 
-isValidImage = True 
-try:
-    with Image.open(data_source) as img:
-        img.verify()  # Verify that it is an image
-except (IOError, SyntaxError) as e:
-    isValidImage = False
-    
+if not isValidVideo:
+    isValidImage = is_valid_image(data_source)
+
 if not isValidVideo and not isValidImage:
     print(f"File {data_source} is not a valid image or video file.")
     exit(1)
+
+#if the filename ends with .mp4, check if it is a valid video file
+if data_source.lower().endswith('.mp4'):
+    _ , cap = cv2.VideoCapture(data_source).read()
+    try:
+        cv2.imshow('test', cap)
+        cv2.destroyAllWindows()
+    except:
+        print(f"File {data_source} is not a valid image or video file.")
+        exit(1)
+
 
 def process_frame(frame_orig, compiled_model, model, input_layer, output_layer, colormap, frame_count=None, start_time=None, isVideo=False):
     #segmentation time
