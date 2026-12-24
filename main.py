@@ -9,7 +9,7 @@ from pathlib import Path
 import argparse
 
 parser = argparse.ArgumentParser()
-parser.add_argument("-f", default='./input_data/img4.jpg', required=True, help="specify file -image or video -to be processed")
+parser.add_argument("-f", default='./input_data/img4.jpg', help="specify file -image or video -to be processed; default is ./input_data/img4.jpg")
 args = parser.parse_args()
 
 BASE_DIR = Path(__file__).resolve().parent
@@ -97,11 +97,6 @@ def process_frame(frame_orig, compiled_model, model, input_layer, output_layer, 
         cv2.imshow('output', output_frame_masked)
         cv2.waitKey()
     
-
-
-# Load the YOLOv8 model
-detection_model = YOLO(pwd + '/yolov8n.pt')
-
 #initiate openVino runtime
 core = Core()
 

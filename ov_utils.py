@@ -43,7 +43,7 @@ def preprocess(frame, input_layer):
     Parameters : An image or a frame from a video, and the associated input layer
     Returns: the preprocessed image
     '''
-    frame = cv2.cvtColor(frame, cv2.COLOR_BGR2RGB)
+    frame = cv2.cvtColor(frame, cv2.COLOR_RGB2BGR)
     N, C, H, W = input_layer.shape
     frame = cv2.resize(frame, (W, H))
     frame = np.expand_dims(frame.transpose(2,0,1),0)
