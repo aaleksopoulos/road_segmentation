@@ -12,6 +12,16 @@ which will download the model, in the OpenVino Intermediate Representation forma
 
 The code for performing the segmentation lies in the [main.py](./main.py) file, which is kinda self explanatory. It reads the file (should be named as ```input.mp4```) and outputs the result in a CV2 window, as well as in the ```output_video.mp4``` file.
 
+### Usage
+Install requirements using 
+```
+pip install requirements.txt
+```
+Then run inference using
+```
+python main.py -f <filename>
+```
+
 ### Future Work
 
 There are a lot of improvements that could be done to that code. First - and more obvious - is to be able for the user to specify the file on which inference should be performed. 

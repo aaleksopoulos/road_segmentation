@@ -13,7 +13,7 @@ from pathlib import Path
 from typing import List, NamedTuple, Optional, Tuple
 
 import numpy as np
-from openvino.runtime import Core, get_version
+from openvino import Core, get_version
 from IPython.display import HTML, Image, display
 
 

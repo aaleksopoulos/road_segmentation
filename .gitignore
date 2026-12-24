@@ -36,3 +36,6 @@
 ehthumbs.db
 Thumbs.db
 _*
+
+#venv
+.venv
