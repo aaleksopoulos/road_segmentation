@@ -9,11 +9,10 @@ from pathlib import Path
 import argparse
 
 parser = argparse.ArgumentParser()
-parser.add_argument("-f", default='./input_data/img4.jpg', help="specify file -image or video -to be processed; default is ./input_data/img4.jpg")
+parser.add_argument("-f", default='./input_data/img4.jpg', help="specify file -image or video in .mp4 format -to be processed; default is ./input_data/img4.jpg")
 args = parser.parse_args()
 
 BASE_DIR = Path(__file__).resolve().parent
-# print(f"BASE_DIR in main.py: {BASE_DIR}")
 pwd = str(BASE_DIR)
 
 #set the input source
@@ -21,6 +20,21 @@ if os.path.isfile(args.f):
     data_source = args.f
 else:
     print(f"File {args.f} does not exist.")
+    exit(1)
+
+isValidVideo = True    
+if not data_source.lower().endswith('.mp4'):
+    isValidVideo = False
+
+isValidImage = True 
+try:
+    with Image.open(data_source) as img:
+        img.verify()  # Verify that it is an image
+except (IOError, SyntaxError) as e:
+    isValidImage = False
+    
+if not isValidVideo and not isValidImage:
+    print(f"File {data_source} is not a valid image or video file.")
     exit(1)
 
 def process_frame(frame_orig, compiled_model, model, input_layer, output_layer, colormap, frame_count=None, start_time=None, isVideo=False):
