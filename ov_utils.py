@@ -1,8 +1,13 @@
 import cv2, os
 import numpy as np
+from pathlib import Path
+
+BASE_DIR = Path(__file__).resolve().parent
+#print(f"BASE_DIR in ov_utils.py: {BASE_DIR}")
+pwd = str(BASE_DIR)
 
 #only download if file does not exist
-if not os.path.isfile('notebook_utils.py'):
+if not os.path.isfile(pwd+'/notebook_utils.py'):
     import urllib.request
     urllib.request.urlretrieve(
         url='https://raw.githubusercontent.com/openvinotoolkit/openvino_notebooks/main/notebooks/utils/notebook_utils.py',

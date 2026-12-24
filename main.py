@@ -5,15 +5,20 @@ from openvino import Core
 from PIL import Image
 import ov_utils as f
 from ultralytics import YOLO
+from pathlib import Path
 import argparse
 
 parser = argparse.ArgumentParser()
 parser.add_argument("-f", default='./input_data/img7.jpg', help="specify file to be processed")
 args = parser.parse_args()
 
+BASE_DIR = Path(__file__).resolve().parent
+print(f"BASE_DIR in main.py: {BASE_DIR}")
+pwd = str(BASE_DIR)
+
 #set the input source
-if os.path.isfile(args.f):
-    data_source = args.f
+if os.path.isfile(pwd + '/' + args.f):
+    data_source = pwd + '/' + args.f.lower()
 else:
     print(f"File {args.f} does not exist.")
     exit(1)
@@ -95,14 +100,13 @@ def process_frame(frame_orig, compiled_model, model, input_layer, output_layer, 
 
 
 # Load the YOLOv8 model
-detection_model = YOLO('yolov8n.pt')
+detection_model = YOLO(pwd + '/yolov8n.pt')
 
 #initiate openVino runtime
 core = Core()
 
 #set the model we are gonna use    
 model_path = '/intel/road-segmentation-adas-0001/FP32/road-segmentation-adas-0001'
-pwd = os.getcwd()
 
 #set up the colormap, we only need to show the road 
 colormap = np.array([[0, 0, 0], [48, 103, 141], [0, 0, 0], [0, 0, 0]])
@@ -123,7 +127,7 @@ print(f"Input layer shape: {input_layer.shape}")
 print(f"Output layer shape: {output_layer.shape}")
 
 # Load the YOLO model in OpenVino format
-ov_detection_model = YOLO('yolov8n_openvino_model/', task='detect')
+ov_detection_model = YOLO(pwd + '/yolov8n_openvino_model/', task='detect')
 
 if data_source.endswith('.mp4'):
     #get the input video
@@ -135,7 +139,7 @@ if data_source.endswith('.mp4'):
     cap.set(cv2.CAP_PROP_FRAME_WIDTH, frame_width)
     cap.set(cv2.CAP_PROP_FRAME_HEIGHT, frame_height)
     fourcc = cv2.VideoWriter_fourcc(*'mp4v')  # Use 'mp4v' codec for MP4 format
-    out = cv2.VideoWriter('ov_output_video.mp4', fourcc, 10.0, (frame_width, frame_height))  # Output file will be in MP4 format
+    out = cv2.VideoWriter('output_video.mp4', fourcc, frame_fps, (frame_width, frame_height))  # Output file will be in MP4 format
 
     #to count the fps
     frame_count = 0

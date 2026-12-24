@@ -15,7 +15,7 @@ The code for performing the segmentation lies in the [main.py](./main.py) file, 
 ### Usage
 Install requirements using 
 ```
-pip install requirements.txt
+pip install -r requirements.txt
 ```
 Then run inference using
 ```
