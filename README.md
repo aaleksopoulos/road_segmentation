@@ -22,6 +22,11 @@ Then run inference using
 python main.py -f <filename>
 ```
 
+example case
+```
+python main.py -f input_data/img4.jpg
+```
+
 ### Future Work
 
 There are a lot of improvements that could be done to that code. First - and more obvious - is to be able for the user to specify the file on which inference should be performed. 

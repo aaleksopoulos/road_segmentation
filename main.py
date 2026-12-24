@@ -9,16 +9,16 @@ from pathlib import Path
 import argparse
 
 parser = argparse.ArgumentParser()
-parser.add_argument("-f", default='./input_data/img7.jpg', help="specify file to be processed")
+parser.add_argument("-f", default='./input_data/img4.jpg', required=True, help="specify file -image or video -to be processed")
 args = parser.parse_args()
 
 BASE_DIR = Path(__file__).resolve().parent
-print(f"BASE_DIR in main.py: {BASE_DIR}")
+# print(f"BASE_DIR in main.py: {BASE_DIR}")
 pwd = str(BASE_DIR)
 
 #set the input source
-if os.path.isfile(pwd + '/' + args.f):
-    data_source = pwd + '/' + args.f.lower()
+if os.path.isfile(args.f):
+    data_source = args.f
 else:
     print(f"File {args.f} does not exist.")
     exit(1)
@@ -129,7 +129,7 @@ print(f"Output layer shape: {output_layer.shape}")
 # Load the YOLO model in OpenVino format
 ov_detection_model = YOLO(pwd + '/yolov8n_openvino_model/', task='detect')
 
-if data_source.endswith('.mp4'):
+if data_source.lower().endswith('.mp4'):
     #get the input video
     cap = cv2.VideoCapture(data_source)
     frame_width = int(cap.get(cv2.CAP_PROP_FRAME_WIDTH))
