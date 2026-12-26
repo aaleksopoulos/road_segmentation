@@ -39,3 +39,7 @@ _*
 
 #venv
 .venv
+
+#outputs
+output_video.mp4
+output_image.jpg

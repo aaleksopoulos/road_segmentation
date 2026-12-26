@@ -10,6 +10,7 @@ import argparse
 
 parser = argparse.ArgumentParser()
 parser.add_argument("-f", default='input_data/img4.jpg', help="specify file -image or video in .mp4 format -to be processed; default is input_data/img4.jpg")
+parser.add_argument("-v", action="store_false", help="use in case of a headless device; the output will be saved in disk in any case")
 args = parser.parse_args()
 
 BASE_DIR = Path(__file__).resolve().parent
@@ -124,11 +125,10 @@ def process_frame(frame_orig, compiled_model, model, input_layer, output_layer, 
             print(f"Error displaying frame: {e}")          
         out.write(output_frame_masked)
     else:
-        try:
+        if args.v:
             cv2.imshow('output', output_frame_masked)
             cv2.waitKey()
-        except cv2.error as e:
-            print(f"Error displaying frame: {e}")
+        cv2.imwrite("output_image.jpg", output_frame_masked)
         
     
 #initiate openVino runtime
@@ -179,7 +179,7 @@ if data_source.lower().endswith('.mp4'):
         if ret:
             process_frame(frame_orig, compiled_model, ov_detection_model, input_layer, output_layer, colormap, frame_count, start_time, True)
             frame_count += 1
-            if cv2.waitKey(1) & 0xFF == ord('q'):
+            if (cv2.waitKey(1) & 0xFF == ord('q')) or args.v:
                 cv2.destroyAllWindows()
                 break
         else:
@@ -188,7 +188,8 @@ if data_source.lower().endswith('.mp4'):
     #clean up the mess
     cap.release()
     out.release()
-    cv2.destroyAllWindows()
+    if args.v:
+        cv2.destroyAllWindows()
 else:
     #get the input image
     frame_orig = cv2.imread(data_source)
@@ -196,4 +197,5 @@ else:
     process_frame(frame_orig, compiled_model, ov_detection_model, input_layer, output_layer, colormap)
 
     # release resources
-    cv2.destroyAllWindows()
+    if args.v:
+        cv2.destroyAllWindows()
