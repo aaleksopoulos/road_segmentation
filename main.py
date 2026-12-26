@@ -43,13 +43,11 @@ if not isValidVideo and not isValidImage:
 
 #if the filename ends with .mp4, check if it is a valid video file
 if data_source.lower().endswith('.mp4'):
-    _ , cap = cv2.VideoCapture(data_source).read()
-    try:
-        cv2.imshow('test', cap)
-        cv2.destroyAllWindows()
-    except:
-        print(f"File {data_source} is not a valid image or video file.")
+    isVid, _ = cv2.VideoCapture(data_source).read()
+    if not isVid:
+        print(f"File {data_source} is not a valid video file.")
         exit(1)
+
 
 
 def process_frame(frame_orig, compiled_model, model, input_layer, output_layer, colormap, frame_count=None, start_time=None, isVideo=False):
@@ -120,11 +118,18 @@ def process_frame(frame_orig, compiled_model, model, input_layer, output_layer, 
 
         #update the output image
         cv2.putText(output_frame_masked, f'FPS: {fps:.2f}', (frame_width - 125, 25), cv2.FONT_HERSHEY_SIMPLEX, 0.5, (38, 0, 255), 1, cv2.LINE_AA)
-        cv2.imshow('output', output_frame_masked)
+        try:
+            cv2.imshow('output', output_frame_masked)
+        except cv2.error as e:
+            print(f"Error displaying frame: {e}")          
         out.write(output_frame_masked)
     else:
-        cv2.imshow('output', output_frame_masked)
-        cv2.waitKey()
+        try:
+            cv2.imshow('output', output_frame_masked)
+            cv2.waitKey()
+        except cv2.error as e:
+            print(f"Error displaying frame: {e}")
+        
     
 #initiate openVino runtime
 core = Core()
