@@ -10,7 +10,7 @@ import argparse
 
 parser = argparse.ArgumentParser()
 parser.add_argument("-f", default='input_data/img4.jpg', help="specify file -image or video in .mp4 format -to be processed; default is input_data/img4.jpg")
-parser.add_argument("-v", action="store_false", help="use in case of a headless device; the output will be saved in disk in any case")
+parser.add_argument("-o", action="store_false", help="use in case of a headless device; the output will be saved in disk in any case")
 args = parser.parse_args()
 
 BASE_DIR = Path(__file__).resolve().parent
@@ -119,13 +119,11 @@ def process_frame(frame_orig, compiled_model, model, input_layer, output_layer, 
 
         #update the output image
         cv2.putText(output_frame_masked, f'FPS: {fps:.2f}', (frame_width - 125, 25), cv2.FONT_HERSHEY_SIMPLEX, 0.5, (38, 0, 255), 1, cv2.LINE_AA)
-        try:
-            cv2.imshow('output', output_frame_masked)
-        except cv2.error as e:
-            print(f"Error displaying frame: {e}")          
+        if args.o:
+            cv2.imshow('output', output_frame_masked)    
         out.write(output_frame_masked)
     else:
-        if args.v:
+        if args.o:
             cv2.imshow('output', output_frame_masked)
             cv2.waitKey()
         cv2.imwrite("output_image.jpg", output_frame_masked)
@@ -179,7 +177,7 @@ if data_source.lower().endswith('.mp4'):
         if ret:
             process_frame(frame_orig, compiled_model, ov_detection_model, input_layer, output_layer, colormap, frame_count, start_time, True)
             frame_count += 1
-            if (cv2.waitKey(1) & 0xFF == ord('q')) or args.v:
+            if (cv2.waitKey(1) & 0xFF == ord('q')) and args.o:
                 cv2.destroyAllWindows()
                 break
         else:
@@ -188,7 +186,7 @@ if data_source.lower().endswith('.mp4'):
     #clean up the mess
     cap.release()
     out.release()
-    if args.v:
+    if args.o:
         cv2.destroyAllWindows()
 else:
     #get the input image
@@ -197,5 +195,5 @@ else:
     process_frame(frame_orig, compiled_model, ov_detection_model, input_layer, output_layer, colormap)
 
     # release resources
-    if args.v:
+    if args.o:
         cv2.destroyAllWindows()
