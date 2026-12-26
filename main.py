@@ -177,7 +177,7 @@ if data_source.lower().endswith('.mp4'):
         if ret:
             process_frame(frame_orig, compiled_model, ov_detection_model, input_layer, output_layer, colormap, frame_count, start_time, True)
             frame_count += 1
-            if (cv2.waitKey(1) & 0xFF == ord('q')) and args.o:
+            if args.o and (cv2.waitKey(1) & 0xFF == ord('q')):
                 cv2.destroyAllWindows()
                 break
         else:
